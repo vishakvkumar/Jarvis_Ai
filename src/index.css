@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bg-light: #f8fafc;
+  --bg-card: rgba(255, 255, 255, 0.9);
+  --bg-card-border: rgba(148, 163, 184, 0.25);
+  --neural-violet: #8b5cf6;
+  --neural-pink: #ec4899;
+  --neural-blue: #0284c7;
+  --neural-glow: rgba(139, 92, 246, 0.25);
+  --text-main: #0f172a;
+  --text-dim: #475569;
+  --text-muted: #64748b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-light);
+  color: var(--text-main);
+  font-family: 'Calibri', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+  background-image: 
+    radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.1) 0%, transparent 60%),
+    radial-gradient(circle at 100% 100%, rgba(236, 72, 153, 0.08) 0%, transparent 50%),
+    linear-gradient(to bottom, #f8fafc, #f1f5f9);
+}
+
+/* Apply Calibri Font across all headings and controls */
+h1, h2, h3, h4, h5, h6, button, input, select, textarea, span, p {
+  font-family: 'Calibri', 'Segoe UI', sans-serif;
+}
+
+.font-orbitron, .font-calibri {
+  font-family: 'Calibri', 'Segoe UI', sans-serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', 'Calibri', monospace;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(241, 245, 249, 0.8);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--neural-violet);
+  border-radius: 3px;
+}
+
+/* Glassmorphism Panel - Light Neural Theme */
+.hud-panel {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--bg-card-border);
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+  position: relative;
+  overflow: hidden;
+}
+
+.hud-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #ec4899, #8b5cf6, #0284c7);
+  opacity: 0.85;
+}
+
+/* Glowing Elements - Light Neural Palette */
+.glow-cyan, .glow-violet {
+  text-shadow: 0 0 12px rgba(139, 92, 246, 0.35);
+}
+.glow-box-cyan, .glow-box-violet {
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.2);
+}
+
+/* Sci-fi HUD Corners */
+.hud-corner-tl, .hud-corner-tr, .hud-corner-bl, .hud-corner-br {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: var(--neural-violet);
+  pointer-events: none;
+  opacity: 0.6;
+}
+.hud-corner-tl { top: 3px; left: 3px; border-top: 2px solid; border-left: 2px solid; }
+.hud-corner-tr { top: 3px; right: 3px; border-top: 2px solid; border-right: 2px solid; }
+.hud-corner-bl { bottom: 3px; left: 3px; border-bottom: 2px solid; border-left: 2px solid; }
+.hud-corner-br { bottom: 3px; right: 3px; border-bottom: 2px solid; border-right: 2px solid; }
